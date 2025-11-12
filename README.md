@@ -17,73 +17,87 @@ A single-page web application that allows users to upload multiple PDF documents
 
 ## 🚀 Quick Start
 
-### Option 1: Run Locally
-
-1. **Clone or download this repository**
+1. **Clone the repository**
    ```bash
    git clone <repository-url>
    cd scroll-warden
    ```
 
-2. **Serve the files**
-   
-   You can use any static file server. Here are a few options:
-   
-   **Using Python:**
+2. **Install dependencies**
    ```bash
-   # Python 3
-   python -m http.server 8000
-   
-   # Python 2
-   python -m SimpleHTTPServer 8000
+   npm install
    ```
-   
-   **Using Node.js (npx):**
+
+3. **Set up environment variables (optional)**
+
+   Copy the example environment file and add your API keys:
    ```bash
-   npx serve .
+   cp .env.example .env
    ```
-   
-   **Using Live Server (VS Code extension):**
-   - Install the "Live Server" extension in VS Code
-   - Right-click on `index.html` and select "Open with Live Server"
 
-3. **Open in browser**
-   
-   Navigate to `http://localhost:8000` (or the port your server is using)
+   Edit `.env` and add your API keys:
+   - **OpenAI**: Get from https://platform.openai.com/account/api-keys
+   - **Gemini**: Get from https://makersuite.google.com/app/apikey
 
-### Option 2: Direct File Access
+   The app works in demo mode without API keys for testing.
 
-For testing purposes, you can also open `index.html` directly in a modern browser, though some features may be limited due to CORS restrictions.
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open in browser**
+
+   Navigate to `http://localhost:5173` (or the port shown in your terminal)
+
+### Production Build
+
+To create a production build:
+```bash
+npm run build
+npm run preview
+```
 
 ## 🏗️ Architecture
 
 This application is built with:
 
 - **React 18** - UI framework
-- **TypeScript** - Type safety
-- **TailwindCSS** - Styling
+- **TypeScript** - Type safety and enhanced developer experience
+- **Vite** - Fast build tool and development server
+- **TailwindCSS** - Utility-first CSS styling
 - **PDF.js** - PDF rendering and text extraction
-- **ES Modules** - Modern module system
-- **CDN Dependencies** - No build step required
+- **ES Modules** - Modern JavaScript module system
 
 ### Project Structure
 
 ```
 scroll-warden/
-├── index.html              # Main HTML file with CDN imports
+├── index.html                      # Main HTML entry point
+├── package.json                    # Project dependencies and scripts
+├── vite.config.ts                  # Vite configuration
+├── tsconfig.json                   # TypeScript configuration
+├── .env.example                    # Example environment variables
 ├── src/
-│   ├── main.tsx            # Application entry point
-│   ├── App.tsx             # Main application component
+│   ├── main.tsx                    # Application entry point
+│   ├── App.tsx                     # Main application component
 │   ├── types/
-│   │   └── index.ts        # TypeScript type definitions
+│   │   └── index.ts                # TypeScript type definitions
 │   ├── components/
 │   │   ├── PDFManagerSidebar.tsx   # Sidebar with PDF list and upload
-│   │   ├── PDFViewer.tsx          # High-performance PDF viewer
-│   │   ├── ChatPanel.tsx          # Chat interface
-│   │   └── WelcomeScreen.tsx      # Initial upload screen
+│   │   ├── PDFViewer.tsx           # High-performance PDF viewer
+│   │   ├── ChatPanel.tsx           # Chat interface
+│   │   ├── WelcomeScreen.tsx       # Initial upload screen
+│   │   ├── AIProviderSelector.tsx  # AI provider selection dropdown
+│   │   └── MarkdownRenderer.tsx    # Markdown formatting for AI responses
 │   └── services/
-│       ├── aiService.ts           # AI integration and response parsing
-│       └── pdfProcessor.ts        # PDF text extraction
+│       ├── aiService.ts            # AI integration and response parsing
+│       ├── pdfProcessor.ts         # PDF text extraction
+│       └── providers/
+│           ├── index.ts            # Provider registry and exports
+│           ├── openaiProvider.ts   # OpenAI GPT integration
+│           ├── geminiProvider.ts   # Google Gemini integration
+│           └── promptUtils.ts      # Prompt construction utilities
 └── README.md
 ```
 
@@ -95,27 +109,10 @@ The application supports multiple AI providers with easy switching between them:
 
 #### Supported AI Providers
 
-- **OpenAI GPT** - GPT-5 Mini model
+- **OpenAI GPT** - GPT-4o Mini model (gpt-4o-mini-2024-07-18)
 - **Google Gemini** - Gemini 2.5 Flash model
 
-#### Setup Instructions
-
-1. **Copy the example environment file**:
-   ```bash
-   cp .env.example .env
-   ```
-
-2. **Add your API keys** to the `.env` file:
-   
-   **For OpenAI:**
-   - Get your API key from: https://platform.openai.com/account/api-keys
-   - Add to `.env`: `VITE_OPENAI_API_KEY=sk-your-actual-key-here`
-   
-   **For Google Gemini:**
-   - Get your API key from: https://makersuite.google.com/app/apikey
-   - Add to `.env`: `VITE_GEMINI_API_KEY=your-actual-key-here`
-
-3. **Choose your provider**: Click the provider selector in the chat panel header to switch between OpenAI and Gemini
+To use real AI services instead of demo mode, add your API keys to the `.env` file (see Quick Start section above). You can switch between providers in real-time using the provider selector in the chat panel header.
 
 #### Provider Features
 
