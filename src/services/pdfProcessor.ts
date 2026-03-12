@@ -102,8 +102,8 @@ export async function processPDFFile(file: File): Promise<ProcessedPDFData> {
  */
 function cleanExtractedText(text: string): string {
   return text
-    // Remove excessive whitespace
-    .replace(/\s+/g, ' ')
+    // Remove excessive horizontal whitespace (preserve newlines for document structure)
+    .replace(/[^\S\n]+/g, ' ')
     // Remove excessive line breaks
     .replace(/\n\s*\n\s*\n/g, '\n\n')
     // Trim each line

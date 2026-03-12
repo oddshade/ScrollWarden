@@ -35,7 +35,7 @@ export function constructAIPrompt(question: string, pdfFiles: PDFFile[]): string
   const sanitizedQuestion = sanitizeUserInput(question);
   
   // Construct document texts with size limits to prevent token overflow
-  const MAX_CHARS_PER_DOC = 50000; // Reasonable limit per document
+  const MAX_CHARS_PER_DOC = 200000; // Limit per document - sized for modern LLM context windows
   const documentTexts = pdfFiles.map(pdf => {
     const text = pdf.extractedText.length > MAX_CHARS_PER_DOC 
       ? pdf.extractedText.substring(0, MAX_CHARS_PER_DOC) + '\n[Content truncated due to length...]'
